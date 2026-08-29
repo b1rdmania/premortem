@@ -7,8 +7,7 @@ A Claude Code skill that runs a premortem on any plan, launch, product, hire, st
 A premortem is the opposite of a postmortem. Instead of figuring out what went wrong after a failure, you imagine the failure has already happened and explain how, before you start.
 
 - Method: Gary Klein, *Harvard Business Review*, 2007.
-- Daniel Kahneman called it his single most valuable decision-making technique.
-- Used by Google, Goldman Sachs, P&G.
+- Kahneman endorsed it in *Thinking, Fast and Slow* as a counter to overconfidence.
 
 The mechanism: "what could go wrong?" produces hedged, polite answers. "This already failed, explain why" puts the brain into narrative mode and generates specific, honest causes. Wharton and Cornell call this *prospective hindsight*.
 
@@ -26,12 +25,12 @@ flowchart TD
     B2 --> B1
     B1 -->|Yes| C[Step 2: set the premortem frame<br/>It is 6 months from now. The plan failed.]
     C --> D[Step 3: generate failure reasons<br/>comprehensive raw list]
-    D --> E[Step 4: spawn parallel sub-agents<br/>one per failure reason]
+    D --> E[Step 4: write context file, spawn parallel sonnet sub-agents<br/>one per failure reason + one assumption excavator]
     E --> E1[Agent 1: failure A]
     E --> E2[Agent 2: failure B]
-    E --> E3[Agent 3: failure C]
-    E --> E4[Agent N: ...]
-    E1 --> F[Step 5: synthesise]
+    E --> E3[Agent N: ...]
+    E --> E4[Excavator: unstated assumptions]
+    E1 --> F[Step 5: synthesise + gate]
     E2 --> F
     E3 --> F
     E4 --> F
@@ -47,7 +46,9 @@ flowchart TD
     F5 --> G
 ```
 
-Each sub-agent in step 4 takes one failure reason and writes the story of how it played out. Three things come back per agent: the failure narrative, the underlying assumption that made it possible, and 1–2 early warning signs the user can watch for.
+Each sub-agent in step 4 takes one failure reason and writes the story of how it played out. Four things come back per agent: the failure narrative, the underlying assumption that made it possible, 1–2 early warning signs the user can watch for, and a probability/impact rating. A separate excavator agent returns the unstated assumptions the plan rests on, rated load-bearing and testable.
+
+Cost discipline, learned from running this shape inside a larger research pipeline: the plan context is written to a file once rather than pasted into every prompt, every sub-agent runs on `sonnet` with the model set explicitly, and each returns under 300 words with no preamble. Synthesis stays with the parent model. Before the report is written, a gate checks that every failure maps to a revision and every checklist item names the failure it guards against.
 
 ## What it catches
 
@@ -80,8 +81,6 @@ In the chat: a 3-sentence summary covering the most likely failure, the hidden a
 ```
 git clone https://github.com/b1rdmania/claude-premortem-skill.git ~/.claude/skills/premortem
 ```
-
-(Adjust the URL if the repo name differs.)
 
 ## Trigger phrases
 

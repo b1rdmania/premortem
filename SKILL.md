@@ -8,8 +8,8 @@ description: Run a premortem on any plan, launch, product, hire, strategy, or de
 The opposite of a postmortem. Imagine the plan already failed and work backward to find why, before you start.
 
 - Method: Gary Klein, *Harvard Business Review*, 2007.
-- Kahneman called it his single most valuable decision-making technique.
-- Used by Google, Goldman Sachs, P&G.
+- Kahneman praised it in *Thinking, Fast and Slow* as a way to counter overconfidence.
+- Widely adopted in corporate strategy and project planning.
 - Mechanism: "what could go wrong?" produces hedged, polite answers. "This already failed, explain why" puts the brain into narrative mode and generates specific, honest causes. Wharton/Cornell call this "prospective hindsight."
 
 Why it matters for AI assistance: Claude defaults to agreeable. Asking "is this a good plan?" gets reasons it's good. The premortem reframe forces honest failure analysis instead of polite risk assessment.
@@ -56,13 +56,17 @@ Each reason should be specific to this plan, grounded in details the user provid
 
 ## Step 4 — Spawn deep-dive agents in parallel
 
-For each failure reason, spawn one Task sub-agent. All in parallel — sequential spawning lets earlier outputs influence later ones.
+Write the plan context once to a scratch file (`premortem-context.md`: what it is, who it's for, what success looks like, relevant workspace notes). Agents read that file; do not paste the context into each prompt — N agents each carrying the full context is the largest cost in the run.
 
-Pass each agent the prompt body below as its task. Substitute the angle-bracket values with actual content before sending — do not pass the brackets through.
+For each failure reason, spawn one sub-agent with `model: "sonnet"` set explicitly. Never inherit the parent model: the deep-dives are narrative writing from a fixed brief, synthesis stays with you. All in parallel — sequential spawning lets earlier outputs influence later ones.
+
+Spawn one extra sonnet agent alongside them, the **assumption excavator**: read the context file, return at least 5 unstated assumptions the plan takes for granted, each rated load-bearing (if wrong, does the plan collapse?) and testable (can it be checked inside 6 months?). It finds things the failure stories miss.
+
+Pass each deep-dive agent the prompt body below as its task. Substitute the angle-bracket values with actual content before sending — do not pass the brackets through.
 
 > You are an investigator in a premortem analysis. You've been assigned one specific failure reason to analyse in depth.
 >
-> THE PLAN: \<full context: what it is, who it's for, what success looks like, plus relevant workspace context\>
+> THE PLAN: read \<path to premortem-context.md\>
 >
 > PREMORTEM FRAME: It is 6 months from now. This plan has failed.
 >
@@ -75,22 +79,32 @@ Pass each agent the prompt body below as its task. Substitute the angle-bracket 
 > 1. **The failure story** — 2-3 paragraph narrative. Specific moments where things went wrong and why.
 > 2. **The underlying assumption** — the one thing the user took for granted that made this failure possible. One sentence.
 > 3. **Early warning signs** — 1-2 concrete, observable signals the user could watch for. Things you can see or measure, not vague feelings.
+> 4. **Rating** — probability (high/medium/low) and impact (high/medium/low), one line.
 >
-> Keep total under 300 words. Direct. No hedging. No sugarcoating.
+> Keep total under 300 words. No preamble, no recap of the plan. Direct. No hedging. No sugarcoating.
 
 ## Step 5 — Synthesise
 
-Read every deep-dive. Produce:
+Read every deep-dive and the excavator's list. Produce:
 
-1. **Most likely failure** — which scenario is most probable given what's known. The one to focus on first.
-2. **Most dangerous failure** — which would cause the most damage if it happened, even if less likely. The one worth insuring against.
-3. **Hidden assumption** — across all analyses, the single biggest thing the user is taking for granted. Often where the real value of the premortem lives.
+1. **Most likely failure** — highest probability rating; break ties on the story's specificity. The one to focus on first.
+2. **Most dangerous failure** — highest impact rating, even if less likely. The one worth insuring against.
+3. **Hidden assumption** — the single most load-bearing assumption across the excavator's list and the deep-dives' underlying assumptions. Often where the real value of the premortem lives.
 4. **Revised plan** — concrete changes that make the plan more resilient. Each maps to a specific failure scenario. Not "consider testing your pricing" — *"run a $47 pilot with 20 people before committing to $297 publicly."*
 5. **Pre-launch checklist** — 3-5 specific things to verify, test, or put in place. Each prevents or detects one identified failure mode.
 
+Before writing, check:
+
+- Every failure scenario has at least one matching change in the revised plan
+- Every checklist item names the failure it prevents or detects
+- Hidden assumption is one sentence, not hedged
+- Most likely and most dangerous are different scenarios (if they coincide, say so and name the runner-up)
+
+Fix any gap before output.
+
 ## Step 6 — Output
 
-Generate a single self-contained HTML file: `premortem-report-[timestamp].html`. Synthesis at the top (it's what gets read first), one card per failure reason below showing the story / assumption / warning signs. Save and open.
+Generate a single self-contained HTML file: `premortem-report-[timestamp].html`. Synthesis at the top (it's what gets read first), one card per failure reason below showing the story / assumption / warning signs. Save and open. If the environment can't write or open files, present the full report inline instead.
 
 In the chat, give a 3-sentence summary: most likely failure, hidden assumption, single most important revision. The HTML has the full detail.
 
