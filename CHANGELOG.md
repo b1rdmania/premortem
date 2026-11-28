@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0 — 2026-11-28
+
+Runs outside Claude Code. Same method, same output.
+
+- Packaged as a plugin for Claude Code (`.claude-plugin/`) and for Codex and the ChatGPT desktop app (`plugin.json`, `.agents/plugins/marketplace.json`).
+- Grok Bot install by URL, with `AGENTS.md` telling the installing agent what to copy.
+- The skill moved to `skills/premortem/SKILL.md`. The root `SKILL.md` is a link to it, so existing clone installs keep working.
+- Wording no longer assumes Claude: sub-agent model is set explicitly only where the host allows it; workspace scan reads `AGENTS.md` as well as `CLAUDE.md`.
+- New fallback for hosts with no sub-agents: each deep-dive is written as a separate pass that does not read the earlier ones.
+- Fixed: the deep-dive prompt said "three sections" and listed four.
+
 ## 1.1.0 — 2026-08-29
 
 Lessons carried over from running the same premortem shape inside a multi-phase research pipeline, where token cost was measured per agent.

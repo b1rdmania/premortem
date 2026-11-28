@@ -1,0 +1,13 @@
+{
+  "name": "b1rdmania",
+  "interface": { "displayName": "b1rdmania" },
+  "plugins": [
+    {
+      "name": "premortem",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity",
+      "interface": { "displayName": "Premortem" }
+    }
+  ]
+}
