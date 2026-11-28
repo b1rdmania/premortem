@@ -1,6 +1,9 @@
 {
   "name": "b1rdmania",
-  "owner": { "name": "b1rdmania" },
+  "owner": {
+    "name": "b1rdmania"
+  },
+  "description": "b1rdmania's plugins.",
   "plugins": [
     {
       "name": "premortem",

@@ -83,13 +83,13 @@ In the chat: a 3-sentence summary covering the most likely failure, the hidden a
 **Claude Code**
 
 ```
-/plugin install premortem --marketplace b1rdmania/claude-premortem-skill
+/plugin install premortem --marketplace b1rdmania/premortem
 ```
 
 **Codex and the ChatGPT desktop app**
 
 ```
-codex plugin marketplace add b1rdmania/claude-premortem-skill
+codex plugin marketplace add b1rdmania/premortem
 codex plugin add premortem@b1rdmania
 ```
 
@@ -100,7 +100,7 @@ Codex and the ChatGPT desktop app share the same plugin setup. After you add the
 Paste this into a Grok Bot conversation:
 
 ```
-Install the skill from https://github.com/b1rdmania/claude-premortem-skill. Read the repo's AGENTS.md for instructions.
+Install the skill from https://github.com/b1rdmania/premortem. Read the repo's AGENTS.md for instructions.
 ```
 
 Check it under Settings > Plugins > Yours.
@@ -110,8 +110,8 @@ Check it under Settings > Plugins > Yours.
 **Any Agent Skills host, by hand**
 
 ```
-git clone https://github.com/b1rdmania/claude-premortem-skill.git
-cp -R claude-premortem-skill/skills/premortem ~/.agents/skills/premortem
+git clone https://github.com/b1rdmania/premortem.git
+cp -R premortem/skills/premortem ~/.agents/skills/premortem
 ```
 
 Use `~/.claude/skills/premortem` for Claude Code. Older installs that cloned the whole repo into `~/.claude/skills/premortem` keep working after `git pull`.

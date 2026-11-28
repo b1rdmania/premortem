@@ -4,8 +4,8 @@
   "version": "1.2.0",
   "description": "Klein-method premortem for any plan, launch, hire or decision. Imagine it failed 6 months from now, find every reason why, get a revised plan.",
   "author": { "name": "b1rdmania", "url": "https://github.com/b1rdmania" },
-  "homepage": "https://github.com/b1rdmania/claude-premortem-skill",
-  "repository": "https://github.com/b1rdmania/claude-premortem-skill",
+  "homepage": "https://github.com/b1rdmania/premortem",
+  "repository": "https://github.com/b1rdmania/premortem",
   "license": "MIT",
   "keywords": ["premortem", "risk", "decision-making", "planning", "strategy"]
 }
