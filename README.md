@@ -105,6 +105,8 @@ Install the skill from https://github.com/b1rdmania/premortem. Read the repo's A
 
 Check it under Settings > Plugins > Yours.
 
+To run it every week on the plans you changed, set up the [weekly premortem routine](routines/weekly-premortem.md) ([中文](routines/weekly-premortem.zh.md)).
+
 **Grok Build** reads Claude Code plugins and skills, so either Claude Code route above works.
 
 **Any Agent Skills host, by hand**

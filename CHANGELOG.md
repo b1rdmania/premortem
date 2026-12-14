@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Grok Bot weekly routine: runs a premortem on the plans you changed and asks for the results of due tests (`routines/weekly-premortem.md`, Chinese copy alongside). The skill is unchanged.
+
 ## 1.2.0 — 2026-11-28
 
 Runs outside Claude Code. Same method, same output.
