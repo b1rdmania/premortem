@@ -122,6 +122,15 @@ Use `~/.claude/skills/premortem` for Claude Code. Older installs that cloned the
 
 *premortem this, premortem my, what could kill this, stress test this plan, find the blind spots, poke holes in this, where will this break, am I missing anything, what could go wrong, future-proof this, devil's advocate this.*
 
+## Go core (optional)
+
+`go/` holds a small deterministic core in Go, standard library only,
+no network and no model: it validates a plan JSON, ranks the failure
+stories, checks that the biggest risks carry an early signal,
+prevention, contingency and owner, and renders the report. Handy for
+lightweight agents that want the discipline without a model call.
+See [go/README.md](go/README.md).
+
 ## Sources
 
 - Gary Klein, "Performing a Project Premortem," *Harvard Business Review* (2007).
