@@ -2,7 +2,12 @@
 
 ## Unreleased
 
-- Grok Bot weekly routine: runs a premortem on the plans you changed and asks for the results of due tests (`routines/weekly-premortem.md`, Chinese copy alongside). The skill is unchanged.
+## 1.3.0 — 2027-01-01
+
+- Every premortem now ends with one first action: a date, and the result that would change the plan.
+- New review mode ("premortem review"): each run logs its predictions to `premortem-log.md`; the review asks what happened and records it.
+- Ratings are now compared across all the failures before ranking. Agents rating their own failure alone marked everything high.
+- Grok Bot weekly routine: runs a premortem on the plans you changed and asks for the results of due tests (`routines/weekly-premortem.md`, Chinese copy alongside).
 
 ## 1.2.0 — 2026-11-28
 
