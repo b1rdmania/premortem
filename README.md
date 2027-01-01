@@ -41,11 +41,13 @@ flowchart TD
     F --> F3[Hidden assumption]
     F --> F4[Revised plan]
     F --> F5[Pre-launch checklist]
-    F1 --> G[Step 6: HTML report + 3-sentence chat summary]
+    F --> F6[First action, with a date]
+    F1 --> G[Step 6: HTML report + 4-sentence chat summary + log entry]
     F2 --> G
     F3 --> G
     F4 --> G
     F5 --> G
+    F6 --> G
 ```
 
 Each sub-agent in step 4 takes one failure reason and writes the story of how it played out. Four things come back per agent: the failure narrative, the underlying assumption that made it possible, 1–2 early warning signs the user can watch for, and a probability/impact rating. A separate excavator agent returns the unstated assumptions the plan rests on, rated load-bearing and testable.
@@ -76,7 +78,13 @@ Failure classes that polite risk assessment routinely misses:
 
 A single self-contained HTML report saved to the workspace. Synthesis at the top, one card per failure reason below showing the story, the assumption, and the warning signs.
 
-In the chat: a 3-sentence summary covering the most likely failure, the hidden assumption, and the single most important revision. The HTML has the full detail.
+In the chat: a 4-sentence summary covering the most likely failure, the hidden assumption, the single most important revision, and the first action with its date. The HTML has the full detail.
+
+Each run also adds its predictions to `premortem-log.md`.
+
+## Check it later
+
+Say *premortem review*. It asks what happened with each dated action and each predicted failure, records your answers, and tells you what the premortem called and what it missed.
 
 ## Install
 
@@ -120,7 +128,7 @@ Use `~/.claude/skills/premortem` for Claude Code. Older installs that cloned the
 
 ## Trigger phrases
 
-*premortem this, premortem my, what could kill this, stress test this plan, find the blind spots, poke holes in this, where will this break, am I missing anything, what could go wrong, future-proof this, devil's advocate this.*
+*premortem this, premortem my, what could kill this, stress test this plan, find the blind spots, poke holes in this, where will this break, am I missing anything, what could go wrong, future-proof this, devil's advocate this, premortem review.*
 
 ## Sources
 
